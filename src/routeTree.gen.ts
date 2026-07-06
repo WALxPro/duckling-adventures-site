@@ -9,8 +9,44 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ReadSampleRouteImport } from './routes/read-sample'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CharactersRouteImport } from './routes/characters'
+import { Route as AboutBookRouteImport } from './routes/about-book'
+import { Route as AboutAuthorRouteImport } from './routes/about-author'
 import { Route as IndexRouteImport } from './routes/index'
 
+const ReadSampleRoute = ReadSampleRouteImport.update({
+  id: '/read-sample',
+  path: '/read-sample',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CharactersRoute = CharactersRouteImport.update({
+  id: '/characters',
+  path: '/characters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutBookRoute = AboutBookRouteImport.update({
+  id: '/about-book',
+  path: '/about-book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutAuthorRoute = AboutAuthorRouteImport.update({
+  id: '/about-author',
+  path: '/about-author',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +55,116 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about-author': typeof AboutAuthorRoute
+  '/about-book': typeof AboutBookRoute
+  '/characters': typeof CharactersRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/read-sample': typeof ReadSampleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about-author': typeof AboutAuthorRoute
+  '/about-book': typeof AboutBookRoute
+  '/characters': typeof CharactersRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/read-sample': typeof ReadSampleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about-author': typeof AboutAuthorRoute
+  '/about-book': typeof AboutBookRoute
+  '/characters': typeof CharactersRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/read-sample': typeof ReadSampleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about-author'
+    | '/about-book'
+    | '/characters'
+    | '/contact'
+    | '/faq'
+    | '/read-sample'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about-author'
+    | '/about-book'
+    | '/characters'
+    | '/contact'
+    | '/faq'
+    | '/read-sample'
+  id:
+    | '__root__'
+    | '/'
+    | '/about-author'
+    | '/about-book'
+    | '/characters'
+    | '/contact'
+    | '/faq'
+    | '/read-sample'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutAuthorRoute: typeof AboutAuthorRoute
+  AboutBookRoute: typeof AboutBookRoute
+  CharactersRoute: typeof CharactersRoute
+  ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
+  ReadSampleRoute: typeof ReadSampleRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/read-sample': {
+      id: '/read-sample'
+      path: '/read-sample'
+      fullPath: '/read-sample'
+      preLoaderRoute: typeof ReadSampleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/characters': {
+      id: '/characters'
+      path: '/characters'
+      fullPath: '/characters'
+      preLoaderRoute: typeof CharactersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about-book': {
+      id: '/about-book'
+      path: '/about-book'
+      fullPath: '/about-book'
+      preLoaderRoute: typeof AboutBookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about-author': {
+      id: '/about-author'
+      path: '/about-author'
+      fullPath: '/about-author'
+      preLoaderRoute: typeof AboutAuthorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +177,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutAuthorRoute: AboutAuthorRoute,
+  AboutBookRoute: AboutBookRoute,
+  CharactersRoute: CharactersRoute,
+  ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
+  ReadSampleRoute: ReadSampleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
