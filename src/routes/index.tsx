@@ -35,7 +35,6 @@ function Home() {
         <div className="hero-blob hero-blob-2" />
         <div className="hero-blob hero-blob-3" />
         <div className="hero-map-outline" aria-hidden />
-        <div className="hero-parrot" aria-hidden>🦜</div>
         <div className="hero-content">
           <div className="hero-eyebrow">Adventures of Darby Duck and Friends</div>
           <h1 className="hero-title">The Secret of<br />Larkin Lake</h1>
