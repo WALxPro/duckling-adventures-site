@@ -5,6 +5,7 @@ import { BuyButtons } from "../components/BuyButtons";
 import { Book3DTilt } from "../components/Book3DTilt";
 import { PlatformTicker } from "../components/PlatformTicker";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { HeroCinematic } from "../components/HeroCinematic";
 import { Link } from "@tanstack/react-router";
 import authorPhoto from "../assets/author-photo.jpg";
 
@@ -28,23 +29,7 @@ const REVIEWS = [
 function Home() {
   return (
     <>
-      {/* HERO */}
-      <section className="hero">
-        <ParticleCanvas density={80} />
-        <div className="hero-blob hero-blob-1" />
-        <div className="hero-blob hero-blob-2" />
-        <div className="hero-blob hero-blob-3" />
-        <div className="hero-map-outline" aria-hidden />
-        <div className="hero-content">
-          <div className="hero-eyebrow">Adventures of Darby Duck and Friends</div>
-          <h1 className="hero-title">The Secret of<br />Larkin Lake</h1>
-          <TrailDivider />
-          <p className="hero-tagline">"The greatest treasure isn't gold. It's friendship, courage, and the adventures shared along the way."</p>
-          <div className="hero-author">by VERONA EVANS</div>
-          <div className="hero-buttons"><BuyButtons large /></div>
-          <div className="hero-scroll" aria-hidden>🐾</div>
-        </div>
-      </section>
+      <HeroCinematic />
 
       {/* BOOK SHOWCASE */}
       <section className="section bg-parchment">
