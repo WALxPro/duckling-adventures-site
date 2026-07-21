@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ParticleCanvas } from "../components/ParticleCanvas";
 import { TrailDivider } from "../components/TrailDivider";
 import { Book3DTilt } from "../components/Book3DTilt";
 import { BuyButtons } from "../components/BuyButtons";
 import { PlatformTicker } from "../components/PlatformTicker";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { PageHeroCinematic } from "../components/PageHeroCinematic";
 
 export const Route = createFileRoute("/about-book")({
   head: () => ({
@@ -51,19 +51,14 @@ const REVIEWS = [
 function AboutBook() {
   return (
     <>
-      <section className="hero">
-        <ParticleCanvas density={70} />
-        <div className="hero-blob hero-blob-1" />
-        <div className="hero-blob hero-blob-2" />
-        <div className="hero-blob hero-blob-3" />
-        <div className="hero-content" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
-          <div className="hero-eyebrow">Adventures of Darby Duck and Friends</div>
-          <Book3DTilt />
-          <h1 className="hero-title" style={{ fontSize: "clamp(2rem, 6vw, 4.5rem)", margin: 0 }}>The Secret of Larkin Lake</h1>
-          <TrailDivider />
-          <BuyButtons large />
-        </div>
-      </section>
+      <PageHeroCinematic
+        variant="book"
+        eyebrow="Adventures of Darby Duck and Friends"
+        title={<>THE SECRET OF<br />LARKIN LAKE</>}
+        tagline="A chapter book adventure for young explorers, ages 5 to 10."
+      >
+        <BuyButtons large />
+      </PageHeroCinematic>
 
       <section className="section bg-parchment">
         <div className="container">

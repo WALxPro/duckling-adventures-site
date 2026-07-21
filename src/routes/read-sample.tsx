@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ParticleCanvas } from "../components/ParticleCanvas";
 import { TrailDivider } from "../components/TrailDivider";
 import { BuyButtons } from "../components/BuyButtons";
 import { ScrollReveal } from "../components/ScrollReveal";
 import cover from "../assets/bookcover-front.jpg";
+import { PageHeroCinematic } from "../components/PageHeroCinematic";
 
 export const Route = createFileRoute("/read-sample")({
   head: () => ({
@@ -20,16 +20,12 @@ export const Route = createFileRoute("/read-sample")({
 function ReadSample() {
   return (
     <>
-      <section className="hero" style={{ minHeight: "50vh" }}>
-        <ParticleCanvas density={40} />
-        <div className="hero-blob hero-blob-1" />
-        <div className="hero-content">
-          <div className="hero-eyebrow">Sneak Peek</div>
-          <h1 className="hero-title">Get a Sneak Peek</h1>
-          <TrailDivider />
-          <p className="hero-tagline">Turn the first page of the adventure.</p>
-        </div>
-      </section>
+      <PageHeroCinematic
+        variant="sample"
+        eyebrow="Sneak Peek"
+        title={<>GET A<br />SNEAK PEEK</>}
+        tagline="Turn the first page of the adventure."
+      />
 
       <section className="section bg-parchment">
         <div className="container">

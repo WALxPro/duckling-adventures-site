@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ParticleCanvas } from "../components/ParticleCanvas";
-import { TrailDivider } from "../components/TrailDivider";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { PageHeroCinematic } from "../components/PageHeroCinematic";
 
 export const Route = createFileRoute("/characters")({
   head: () => ({
@@ -60,17 +59,12 @@ const OTHERS = [
 function Characters() {
   return (
     <>
-      <section className="hero" style={{ minHeight: "60vh" }}>
-        <ParticleCanvas density={60} />
-        <div className="hero-blob hero-blob-1" />
-        <div className="hero-blob hero-blob-2" />
-        <div className="hero-content">
-          <div className="hero-eyebrow">The Cast</div>
-          <h1 className="hero-title">Meet Darby Duck and Friends</h1>
-          <TrailDivider />
-          <p className="hero-tagline">The little band of explorers at the heart of every adventure.</p>
-        </div>
-      </section>
+      <PageHeroCinematic
+        variant="cast"
+        eyebrow="The Cast"
+        title={<>MEET DARBY<br />AND FRIENDS</>}
+        tagline="The little band of explorers at the heart of every adventure."
+      />
 
       <section className="section bg-parchment">
         <div className="container">
