@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ParticleCanvas } from "../components/ParticleCanvas";
-import { TrailDivider } from "../components/TrailDivider";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { useState, type FormEvent } from "react";
 import photo from "../assets/author-photo.jpg";
+import { PageHeroCinematic } from "../components/PageHeroCinematic";
+import { ParticleCanvas } from "../components/ParticleCanvas";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -30,16 +30,12 @@ function Contact() {
 
   return (
     <>
-      <section className="hero" style={{ minHeight: "50vh" }}>
-        <ParticleCanvas density={40} />
-        <div className="hero-blob hero-blob-1" />
-        <div className="hero-content">
-          <div className="hero-eyebrow">Say Hello</div>
-          <h1 className="hero-title">Contact Verona</h1>
-          <TrailDivider />
-          <p className="hero-tagline">Young readers, parents, teachers, fellow authors, everyone welcome.</p>
-        </div>
-      </section>
+      <PageHeroCinematic
+        variant="contact"
+        eyebrow="Say Hello"
+        title={<>CONTACT<br />VERONA</>}
+        tagline="Young readers, parents, teachers, fellow authors, everyone welcome."
+      />
 
       <section className="section bg-parchment">
         <div className="container">
