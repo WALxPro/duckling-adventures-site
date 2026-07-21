@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ParticleCanvas } from "../components/ParticleCanvas";
-import { TrailDivider } from "../components/TrailDivider";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { AccordionItem } from "../components/AccordionItem";
+import { PageHeroCinematic } from "../components/PageHeroCinematic";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
@@ -32,16 +31,12 @@ const FAQS = [
 function FAQ() {
   return (
     <>
-      <section className="hero" style={{ minHeight: "50vh" }}>
-        <ParticleCanvas density={40} />
-        <div className="hero-blob hero-blob-1" />
-        <div className="hero-content">
-          <div className="hero-eyebrow">Questions</div>
-          <h1 className="hero-title">Frequently Asked Questions</h1>
-          <TrailDivider />
-          <p className="hero-tagline">Everything you might want to know about the book and the adventures.</p>
-        </div>
-      </section>
+      <PageHeroCinematic
+        variant="faq"
+        eyebrow="Questions"
+        title={<>FREQUENTLY<br />ASKED</>}
+        tagline="Everything you might want to know about the book and the adventures."
+      />
 
       <section className="section bg-parchment">
         <div className="container-narrow">
