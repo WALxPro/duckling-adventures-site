@@ -24,13 +24,13 @@ export function BuyButtons({ large = false }: { large?: boolean }) {
         href={AMAZON_URL}
         target="_blank"
         rel="noreferrer"
-        className={cls + " btn-primary"}
+        className={ cls + " btn-primary"}
         onClick={onClick}
       >
         🛒 Buy on Amazon
       </a>
-      <a href="/read-sample" className={cls + " btn-secondary"} onClick={onClick}>
-        📖 Read a Sample Chapter
+      <a href="/read-sample" className={ cls + " btn-secondary"} onClick={onClick}>
+        📖 Buy Directly
       </a>
     </div>
   );

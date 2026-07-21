@@ -109,7 +109,7 @@ function Home() {
       </section>
 
       {/* SYNOPSIS DEEP DIVE */}
-      <section className="section" style={{ background: "linear-gradient(135deg, #FBF3E1, #F5E6C8 40%, #FEE9B8)" }}>
+      {/* <section className="section" style={{ background: "linear-gradient(135deg, #FBF3E1, #F5E6C8 40%, #FEE9B8)" }}>
         <div className="container-narrow" style={{ position: "relative" }}>
           <span className="side-label">SYNOPSIS</span>
           <ScrollReveal>
@@ -125,7 +125,69 @@ function Home() {
           </ScrollReveal>
           <ScrollReveal delay={180}><Book3DTilt small /></ScrollReveal>
         </div>
-      </section>
+      </section> */}
+
+      <section
+  className="section"
+  style={{ background: "linear-gradient(135deg, #FBF3E1, #F5E6C8 40%, #FEE9B8)" }}
+>
+  <div
+    className="container-narrow"
+    style={{
+      position: "relative",
+      display: "flex",
+      alignItems: "center",
+      gap: "60px",
+      flexWrap: "wrap",
+    }}
+  >
+
+    {/* LEFT CONTENT */}
+    <div style={{ flex: "1 1 450px" }}>
+      <ScrollReveal>
+        <div className="pull-quote">
+          <span className="qmark">“</span>
+          <div className="qtext">Brave hearts share.</div>
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal delay={100}>
+        <p
+          className="synopsis-p"
+          style={{
+            maxWidth: 600,
+            textAlign: "left",
+            marginTop: "25px",
+          }}
+        >
+          Darby Duck, Carl the Cat, and Melvin the Monkey set out for Larkin
+          Lake in search of hidden gold, but what they found was far greater
+          than they ever imagined. Along the way they encounter a mysterious
+          forest, a startled bear in a dark cave, mischievous alligators in an
+          underground river, and a tiny lost snail named Sally who joins their
+          journey. When they finally reach Larkin Lake, they discover that
+          treasure comes in many forms: golden wheat fields, sparkling gold
+          tinted stones, and memories that last a lifetime.
+        </p>
+      </ScrollReveal>
+    </div>
+
+
+    {/* RIGHT BOOK IMAGE */}
+    <div
+      style={{
+        flex: "1 1 350px",
+        display: "flex",
+        justifyContent: "center",
+      }}
+    >
+      <ScrollReveal delay={180}>
+        <Book3DTilt small />
+      </ScrollReveal>
+    </div>
+
+  </div>
+</section>
 
       {/* WHY KIDS LOVE IT */}
       <section className="section bg-parchment">
