@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ParticleCanvas } from "../components/ParticleCanvas";
-import { TrailDivider } from "../components/TrailDivider";
 import { ScrollReveal } from "../components/ScrollReveal";
+import { AuthorHeroCinematic } from "../components/AuthorHeroCinematic";
 import { Counter } from "../components/Counter";
 import photo1 from "../assets/author-photo.jpg";
 import photo2 from "../assets/author-photo-2.jpg";
@@ -36,17 +36,7 @@ const TIMELINE = [
 function AboutAuthor() {
   return (
     <>
-      <section className="hero" style={{ minHeight: "70vh" }}>
-        <ParticleCanvas density={50} />
-        <div className="hero-blob hero-blob-1" />
-        <div className="hero-blob hero-blob-2" />
-        <div className="hero-content">
-          <div className="hero-eyebrow">The Author</div>
-          <h1 className="hero-title" style={{ fontSize: "clamp(2.6rem, 7vw, 5.5rem)" }}>Verona Evans</h1>
-          <p className="hero-tagline">Author of The Secret of Larkin Lake</p>
-          <TrailDivider />
-        </div>
-      </section>
+      <AuthorHeroCinematic />
 
       <section className="section bg-parchment">
         <div className="container">
