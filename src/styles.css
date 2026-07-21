@@ -852,3 +852,276 @@ p { margin: 0; line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) {
   .hc-cloud, .hc-rays, .hc-mist, .hc-canopy, .hc-characters, .hc-sign, .hc-map, .hc-slide, .hc-buttons .btn { animation: none !important; }
 }
+
+/* =========================================================
+   AUTHOR HERO CINEMATIC
+   ========================================================= */
+.author-hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 120px 6vw 90px;
+  background: #1a0f08;
+  color: #FFF6DC;
+}
+
+.ah-scene {
+  position: absolute; inset: -4%;
+  background-size: cover; background-position: center;
+  z-index: 0;
+  filter: saturate(1.08) contrast(1.02);
+  animation: ahSceneIn 1.4s cubic-bezier(.2,.7,.2,1) both, ahKen 24s ease-in-out infinite alternate;
+  transition: transform 300ms ease-out;
+}
+@keyframes ahSceneIn { from { transform: scale(1.1); opacity: 0; filter: blur(14px); } to { opacity: 1; filter: blur(0); } }
+@keyframes ahKen { from { background-position: 46% 50%; } to { background-position: 54% 52%; } }
+
+.ah-vignette {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 30% 55%, transparent 40%, rgba(20,10,4,0.65) 100%),
+    linear-gradient(180deg, rgba(20,10,4,0.35), transparent 25%, transparent 70%, rgba(20,10,4,0.55));
+}
+
+.ah-lantern-glow {
+  position: absolute; z-index: 3; pointer-events: none;
+  left: 44%; top: 52%;
+  width: 520px; height: 520px;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(circle, rgba(255,196,90,0.55), rgba(255,150,40,0.22) 30%, transparent 65%);
+  mix-blend-mode: screen;
+  animation: ahFlicker 3.4s ease-in-out infinite;
+}
+@keyframes ahFlicker {
+  0%,100% { opacity: 0.85; transform: translate(-50%,-50%) scale(1); }
+  35% { opacity: 1; transform: translate(-50%,-50%) scale(1.06); }
+  55% { opacity: 0.78; transform: translate(-50%,-50%) scale(0.98); }
+  70% { opacity: 0.95; transform: translate(-50%,-50%) scale(1.03); }
+}
+
+.ah-sunbeam {
+  position: absolute; z-index: 2; pointer-events: none;
+  right: -10%; top: -20%;
+  width: 70%; height: 140%;
+  background: linear-gradient(200deg, rgba(255,225,140,0.35), rgba(255,190,80,0.18) 30%, transparent 60%);
+  transform: rotate(-10deg);
+  mix-blend-mode: screen;
+  animation: ahBeam 8s ease-in-out infinite alternate;
+}
+@keyframes ahBeam { from { opacity: 0.55; } to { opacity: 0.85; } }
+
+/* Portrait cluster */
+.ah-portraits {
+  position: relative;
+  z-index: 5;
+  justify-self: center;
+  width: min(520px, 100%);
+  aspect-ratio: 4/5;
+  transition: transform 300ms ease-out;
+}
+.ah-frame {
+  position: absolute;
+  background: #FFF6DC;
+  padding: 14px 14px 60px;
+  border-radius: 4px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(0,0,0,0.05);
+}
+.ah-frame img { width: 100%; display: block; border-radius: 2px; object-fit: cover; }
+.ah-frame-main {
+  top: 4%; left: 6%;
+  width: 66%;
+  transform: rotate(-4deg);
+  animation: ahFrameIn 900ms cubic-bezier(.2,.7,.2,1) 200ms both, ahSway 6s ease-in-out infinite;
+  transform-origin: top center;
+}
+.ah-frame-sub {
+  bottom: 6%; right: 4%;
+  width: 46%;
+  transform: rotate(6deg);
+  animation: ahFrameIn 900ms cubic-bezier(.2,.7,.2,1) 500ms both, ahSway2 7s ease-in-out infinite;
+  transform-origin: top center;
+  z-index: 2;
+}
+.ah-frame-main img { aspect-ratio: 4/5; }
+.ah-frame-sub img { aspect-ratio: 1/1; }
+@keyframes ahFrameIn {
+  from { transform: translateY(-40px) rotate(0) scale(0.9); opacity: 0; }
+}
+@keyframes ahSway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(-2deg) translateY(-4px); } }
+@keyframes ahSway2 { 0%,100% { transform: rotate(6deg); } 50% { transform: rotate(4deg) translateY(-3px); } }
+
+.ah-frame-tape {
+  position: absolute; width: 70px; height: 22px;
+  background: linear-gradient(180deg, rgba(232,205,142,0.85), rgba(200,168,100,0.85));
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+.ah-tape-tl { top: -10px; left: 12px; transform: rotate(-18deg); }
+.ah-tape-br { bottom: 32px; right: -14px; transform: rotate(22deg); }
+
+.ah-stamp {
+  position: absolute;
+  right: -10px; top: 42%;
+  width: 110px; height: 110px;
+  border: 4px double #C1592D;
+  border-radius: 50%;
+  color: #C1592D;
+  display: grid; place-items: center;
+  font-family: var(--font-ui, "Fredoka", sans-serif);
+  font-weight: 800; letter-spacing: 0.14em;
+  font-size: 14px; text-align: center; line-height: 1.1;
+  transform: rotate(-14deg);
+  background: rgba(255,246,220,0.08);
+  box-shadow: inset 0 0 0 2px rgba(193,89,45,0.25);
+  animation: ahStampIn 700ms cubic-bezier(.2,.7,.2,1) 900ms both;
+  z-index: 3;
+}
+@keyframes ahStampIn {
+  from { transform: rotate(24deg) scale(2); opacity: 0; }
+  to { transform: rotate(-14deg) scale(1); opacity: 1; }
+}
+
+/* Content column */
+.ah-content {
+  position: relative; z-index: 5;
+  max-width: 620px;
+  transition: transform 300ms ease-out;
+  animation: ahContentIn 900ms cubic-bezier(.2,.7,.2,1) 350ms both;
+}
+@keyframes ahContentIn { from { opacity: 0; transform: translateY(30px); } }
+
+.ah-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-ui, "Fredoka", sans-serif);
+  letter-spacing: 0.28em; text-transform: uppercase;
+  font-size: 13px; font-weight: 700;
+  color: #FFE7A8;
+  padding: 8px 18px;
+  background: rgba(45,90,61,0.55);
+  border: 1px solid rgba(232,205,142,0.4);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+.ah-eyebrow-star { color: var(--gold, #E0A526); animation: ahTwinkle 2.2s ease-in-out infinite; }
+@keyframes ahTwinkle { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
+
+.ah-sign-wrap { margin: 22px 0 20px; }
+.ah-sign {
+  position: relative;
+  display: inline-block;
+  padding: 18px 44px 22px;
+  background:
+    linear-gradient(180deg, rgba(255,246,220,0.08), rgba(255,246,220,0)),
+    repeating-linear-gradient(92deg, #6b3a1d 0 6px, #7a4423 6px 12px, #5b2f18 12px 18px);
+  border: 3px solid #3a1d0d;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 3px rgba(232,205,142,0.35),
+    0 20px 40px -12px rgba(0,0,0,0.7);
+  transform-origin: top center;
+  animation: ahSignDrop 1.1s cubic-bezier(.2,.7,.2,1) 200ms both;
+}
+@keyframes ahSignDrop {
+  0% { transform: translateY(-120%) rotate(-6deg); opacity: 0; }
+  60% { transform: translateY(0) rotate(3deg); opacity: 1; }
+  80% { transform: translateY(0) rotate(-1.5deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+.ah-sign-vine {
+  position: absolute; font-size: 34px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+  animation: hcSwing 3.6s ease-in-out infinite;
+}
+.ah-sign-vine-tl { top: -22px; left: -14px; transform: rotate(-30deg); }
+.ah-sign-vine-br { bottom: -18px; right: -14px; transform: rotate(150deg); animation-delay: 1.2s; }
+
+.ah-title {
+  font-family: var(--font-display, "Baloo 2", cursive);
+  font-weight: 900;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  margin: 0;
+  text-align: center;
+  background: linear-gradient(180deg, #FFE7A8 0%, #E0A526 55%, #C1592D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 4px 0 rgba(0,0,0,0.15);
+  filter: drop-shadow(0 3px 0 #3a1d0d) drop-shadow(0 8px 14px rgba(0,0,0,0.5));
+}
+.ah-underline {
+  height: 4px; width: 60%;
+  margin: 10px auto 8px;
+  background: linear-gradient(90deg, transparent, #E0A526, transparent);
+  border-radius: 4px;
+}
+.ah-subtitle {
+  font-family: var(--font-script, "Caveat", cursive);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  color: #FFF6DC;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+.ah-quote {
+  font-family: var(--font-script, "Caveat", cursive);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  color: #FFE7A8;
+  max-width: 520px;
+  margin: 8px 0 22px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  position: relative; padding-left: 22px;
+}
+.ah-quote::before {
+  content: "";
+  position: absolute; left: 0; top: 6px; bottom: 6px;
+  width: 4px; border-radius: 4px;
+  background: linear-gradient(180deg, #E0A526, #C1592D);
+}
+
+.ah-meta {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.ah-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  background: rgba(45,90,61,0.7);
+  border: 1px solid rgba(232,205,142,0.4);
+  color: #FFF6DC;
+  border-radius: 999px;
+  font-family: var(--font-ui, "Fredoka", sans-serif);
+  font-weight: 600; font-size: 14px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  transition: transform 200ms ease;
+}
+.ah-chip:hover { transform: translateY(-3px); }
+.ah-chip span { font-size: 16px; }
+
+.ah-scroll {
+  position: absolute; left: 50%; bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 6; font-size: 30px;
+  text-shadow: 0 0 18px rgba(232,169,58,0.9), 0 2px 6px rgba(0,0,0,0.5);
+  animation: bouncePaw 1.8s ease-in-out infinite;
+}
+
+@media (max-width: 900px) {
+  .author-hero { grid-template-columns: 1fr; padding: 100px 20px 80px; text-align: left; }
+  .ah-portraits { width: min(360px, 90%); aspect-ratio: 4/4.6; margin: 0 auto; }
+  .ah-stamp { width: 88px; height: 88px; font-size: 11px; right: -6px; }
+  .ah-content { max-width: 100%; }
+  .ah-lantern-glow { left: 50%; top: 30%; width: 380px; height: 380px; }
+  .ah-sign { padding: 14px 22px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-scene, .ah-lantern-glow, .ah-sunbeam, .ah-frame-main, .ah-frame-sub, .ah-sign, .ah-stamp, .ah-eyebrow-star { animation: none !important; }
+}
