@@ -7,7 +7,9 @@ import { PlatformTicker } from "../components/PlatformTicker";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { HeroCinematic } from "../components/HeroCinematic";
 import { Link } from "@tanstack/react-router";
-import authorPhoto from "../assets/author-photo.jpg";
+import { FaFacebookF, FaInstagram } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
+import authorPhoto from "../assets/author-photo.jpeg";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -99,7 +101,9 @@ function Home() {
                 <p className="synopsis-p">Verona Evans was born and raised in a small farming community in Colorado, growing up alongside ten siblings. That upbringing instilled a diligent work ethic and a deep love of family that still shapes her writing today.</p>
                 <p className="synopsis-p">She now lives in North Carolina, where she treasures time with her children and grandchildren and finds inspiration in travel, crafting, and quilting.</p>
                 <div className="social-row">
-                  <a href="https://www.facebook.com/verona.evans.35" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Facebook">f</a>
+                  <a href="https://www.facebook.com/profile.php?id=61592760565895" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Facebook"><FaFacebookF /></a>
+                  <a href="https://www.instagram.com/veronaevanslibrary/" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Facebook"><FaInstagram /></a>
+                  <a href="https://x.com/veronaslibrary" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Twitter"><FaXTwitter /></a>
                 </div>
                 <Link to="/about-author" className="btn btn-ghost">Read Full Bio</Link>
               </div>
@@ -240,7 +244,11 @@ function Home() {
             <div style={{ display: "flex", justifyContent: "center" }}><BuyButtons large /></div>
             <div style={{ marginTop: 32, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
               <div style={{ fontFamily: "var(--font-ui)", letterSpacing: "0.2em", textTransform: "uppercase", fontSize: 13 }}>Follow Verona's Journey</div>
-              <a href="https://www.facebook.com/verona.evans.35" target="_blank" rel="noreferrer" className="icon-btn icon-btn-lg" aria-label="Verona on Facebook">f</a>
+               <div className="social-row">
+                  <a href="https://www.facebook.com/profile.php?id=61592760565895" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Facebook"><FaFacebookF /></a>
+                  <a href="https://www.instagram.com/veronaevanslibrary/" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Facebook"><FaInstagram /></a>
+                  <a href="https://x.com/veronaslibrary" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Twitter"><FaXTwitter /></a>
+                </div>
             </div>
           </ScrollReveal>
         </div>

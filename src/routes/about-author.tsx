@@ -3,7 +3,7 @@ import { ParticleCanvas } from "../components/ParticleCanvas";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { AuthorHeroCinematic } from "../components/AuthorHeroCinematic";
 import { Counter } from "../components/Counter";
-import photo1 from "../assets/author-photo.jpg";
+import photo1 from "../assets/author-photo.jpeg";
 import photo2 from "../assets/author-photo-2.jpg";
 
 export const Route = createFileRoute("/about-author")({

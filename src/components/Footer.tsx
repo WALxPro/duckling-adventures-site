@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import logo from "../assets/logo.png";
-
+import { FaFacebookF, FaInstagram } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 export function Footer() {
   return (
     <footer className="footer">
@@ -61,14 +62,11 @@ export function Footer() {
 
           <h4>Follow Verona</h4>
 
-          <a
-            href="https://www.facebook.com/verona.evans.35"
-            target="_blank"
-            rel="noreferrer"
-            className="social-btn"
-          >
-            f
-          </a>
+         <div className="social-row">
+                          <a href="https://www.facebook.com/profile.php?id=61592760565895" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Facebook"><FaFacebookF /></a>
+                          <a href="https://www.instagram.com/veronaevanslibrary/" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Facebook"><FaInstagram /></a>
+                          <a href="https://x.com/veronaslibrary" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Twitter"><FaXTwitter /></a>
+                        </div>
 
         </div>
 

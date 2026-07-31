@@ -1,5 +1,5 @@
 import { useRef, useState, type MouseEvent } from "react";
-import cover from "../assets/bookcover-front.jpg";
+import cover from "../assets/bookcover-front.jpeg";
 
 export function Book3DTilt({ small = false, alt = "The Secret of Larkin Lake by Verona Evans, front cover" }: { small?: boolean; alt?: string }) {
   const ref = useRef<HTMLDivElement | null>(null);

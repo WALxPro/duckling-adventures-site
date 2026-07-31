@@ -30,7 +30,7 @@ export function BuyButtons({ large = false }: { large?: boolean }) {
         🛒 Buy on Amazon
       </a>
       <a href="/read-sample" className={ cls + " btn-secondary"} onClick={onClick}>
-        📖 Buy Directly
+        📖 Buy Directly From Author
       </a>
     </div>
   );

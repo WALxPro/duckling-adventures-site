@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { useState, type FormEvent } from "react";
-import photo from "../assets/author-photo.jpg";
+import photo from "../assets/author-photo.jpeg";
 import { PageHeroCinematic } from "../components/PageHeroCinematic";
 import { ParticleCanvas } from "../components/ParticleCanvas";
 
+import { FaFacebookF, FaInstagram } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
@@ -94,7 +96,11 @@ function Contact() {
             <div className="eyebrow" style={{ color: "var(--gold-light)" }}>Stay in Touch</div>
             <h2 className="section-title">Follow the Journey</h2>
             <p style={{ maxWidth: 520, margin: "12px auto 24px" }}>Follow Verona for updates, behind the scenes, and more adventures.</p>
-            <a href="https://www.facebook.com/verona.evans.35" target="_blank" rel="noreferrer" className="icon-btn icon-btn-lg" aria-label="Verona on Facebook">f</a>
+              <div className="social-row">
+                  <a href="https://www.facebook.com/profile.php?id=61592760565895" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Facebook"><FaFacebookF /></a>
+                  <a href="https://www.instagram.com/veronaevanslibrary/" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Facebook"><FaInstagram /></a>
+                  <a href="https://x.com/veronaslibrary" target="_blank" rel="noreferrer" className="icon-btn" aria-label="Verona on Twitter"><FaXTwitter /></a>
+                </div>
           </ScrollReveal>
         </div>
       </section>

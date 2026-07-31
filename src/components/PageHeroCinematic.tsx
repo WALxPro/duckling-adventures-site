@@ -4,7 +4,7 @@ import scene1 from "../assets/hero-scene-1.jpg";
 import scene2 from "../assets/hero-scene-2.jpg";
 import scene3 from "../assets/hero-scene-3.jpg";
 import characters from "../assets/hero-characters.png";
-import bookCover from "../assets/bookcover-front.jpg";
+import bookCover from "../assets/bookcover-front.jpeg";
 import mapImg from "../assets/hero-map.png";
 
 type Variant = "book" | "cast" | "sample" | "faq" | "contact";

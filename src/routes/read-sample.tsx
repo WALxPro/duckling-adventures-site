@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { TrailDivider } from "../components/TrailDivider";
 import { BuyButtons } from "../components/BuyButtons";
 import { ScrollReveal } from "../components/ScrollReveal";
-import cover from "../assets/bookcover-front.jpg";
+import cover from "../assets/bookcover-front.jpeg";
 import { PageHeroCinematic } from "../components/PageHeroCinematic";
 
 export const Route = createFileRoute("/read-sample")({

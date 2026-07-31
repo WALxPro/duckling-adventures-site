@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ParticleCanvas } from "./ParticleCanvas";
 import scene from "../assets/author-hero-scene.jpg";
-import portrait from "../assets/author-photo.jpg";
-import portrait2 from "../assets/author-photo-2.jpg";
+import portrait from "../assets/author-photo-2.jpg";
+import portrait2 from "../assets/author-photo.jpeg";
 
 export function AuthorHeroCinematic() {
   const ref = useRef<HTMLElement | null>(null);
